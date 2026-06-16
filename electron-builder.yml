@@ -1,0 +1,47 @@
+appId: com.g304manager.app
+productName: G304 Manager
+copyright: Copyright (C) 2025 G304 Manager
+
+directories:
+  buildResources: assets
+  output: dist-packages
+
+files:
+  - dist/main/**/*
+  - dist/preload/**/*
+  - dist/renderer/**/*
+  - package.json
+
+asar: true
+asarUnpack:
+  - node_modules/node-hid/**/*
+
+linux:
+  target:
+    - target: AppImage
+      arch:
+        - x64
+    - target: deb
+      arch:
+        - x64
+  icon: assets/icon.png
+  category: Utility
+  desktop:
+    Name: G304 Manager
+    Comment: Configure your Logitech G304/G305 wireless gaming mouse
+    Categories: Utility;Settings;HardwareSettings;
+    Keywords: mouse;logitech;gaming;g304;g305;hid;dpi
+  maintainer: g304manager@example.com
+
+deb:
+  depends:
+    - libusb-1.0-0
+    - libudev1
+    - libhidapi-libusb0
+  afterInstall: scripts/postinstall.sh
+  afterRemove: scripts/prerm.sh
+
+appImage:
+  license: LICENSE
+
+publish: null

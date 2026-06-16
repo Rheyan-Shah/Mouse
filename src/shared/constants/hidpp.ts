@@ -1,0 +1,89 @@
+export const LOGITECH_VID = 0x046d
+
+export const DEVICE_PIDS = {
+  LIGHTSPEED_RECEIVER: 0xc539,
+  LIGHTSPEED_RECEIVER_2: 0xc53a,
+  G304_WIRED: 0x4074,
+  G305_WIRED: 0x4074,
+} as const
+
+export const WIRELESS_DEVICE_INDEX = 0x01
+export const WIRED_DEVICE_INDEX = 0xff
+
+export const REPORT_ID = {
+  SHORT: 0x10,
+  LONG: 0x11,
+  VERY_LONG: 0x12,
+} as const
+
+export const SHORT_REPORT_LENGTH = 7
+export const LONG_REPORT_LENGTH = 20
+export const VERY_LONG_REPORT_LENGTH = 64
+
+export const SOFTWARE_ID = 0x0f
+
+export const FEATURE_ID = {
+  IROOT: 0x0000,
+  IFEATURE_SET: 0x0001,
+  IEXTENDABLE_FEATURES: 0x0002,
+  FIRMWARE_INFO: 0x0003,
+  DEVICE_FRIENDLY_NAME: 0x0007,
+  RESET: 0x0020,
+  BATTERY_STATUS: 0x1000,
+  BATTERY_VOLTAGE: 0x1001,
+  UNIFIED_BATTERY: 0x1004,
+  BACKLIGHT: 0x1981,
+  SPECIAL_KEYS_BUTTONS: 0x1b04,
+  MOUSE_POINTER: 0x2200,
+  ADJUSTABLE_DPI: 0x2201,
+  ANGLE_SNAPPING: 0x2230,
+  SURFACE_TUNING: 0x2240,
+  REPORT_RATE: 0x8060,
+  COLOR_LED_EFFECTS: 0x8070,
+  ONBOARD_PROFILES: 0x8100,
+} as const
+
+export const HIDPP_ERROR = {
+  NO_ERROR: 0x00,
+  UNKNOWN: 0x01,
+  INVALID_ARGUMENT: 0x02,
+  OUT_OF_RANGE: 0x03,
+  HARDWARE_ERROR: 0x04,
+  LOGITECH_INTERNAL: 0x05,
+  INVALID_FEATURE_INDEX: 0x06,
+  INVALID_FUNCTION_ID: 0x07,
+  BUSY: 0x08,
+  UNSUPPORTED: 0x09,
+  UNKNOWN_DEVICE: 0x0a,
+} as const
+
+export const ERROR_REPORT_FEATURE_INDEX = 0x8f
+
+export const REPORT_RATE_MS: Record<number, string> = {
+  1: '1000Hz',
+  2: '500Hz',
+  4: '250Hz',
+  8: '125Hz',
+}
+
+export const MS_TO_HZ: Record<number, number> = {
+  1: 1000,
+  2: 500,
+  4: 250,
+  8: 125,
+}
+
+export const HZ_TO_MS: Record<number, number> = {
+  1000: 1,
+  500: 2,
+  250: 4,
+  125: 8,
+}
+
+export const DPI_MIN = 100
+export const DPI_MAX = 12000
+export const DPI_STEP = 50
+
+export const BATTERY_POLL_INTERVAL_MS = 60_000
+export const HID_REQUEST_TIMEOUT_MS = 2000
+export const HID_REQUEST_MAX_RETRIES = 1
